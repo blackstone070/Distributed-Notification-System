@@ -4,7 +4,7 @@ services:
      image: postgres:15-alpine
      environment:
         POSTGRES_USER: dummy_user
-        POSTGRES_PASSWORD: password@123
+        POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
         POSTGRES_DB: notification_db
      ports:
         - "5432:5432"
